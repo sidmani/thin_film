@@ -136,28 +136,12 @@ def compute_forces(
             )
         )
 
-        # extra forces
-        vorticity_arg = constants.V * np.sum(
-            (vorticity[nb_idx])[:, np.newaxis] * grad_kernel, axis=0
-        )
-        vorticity_norm = np.linalg.norm(vorticity_arg)
-        if vorticity_norm == 0:
-            vorticity_force = 0
-        else:
-            vorticity_lhs = vorticity_arg / vorticity_norm
-            vorticity_force = (
-                constants.vorticity
-                * vorticity[i]
-                * (vorticity_lhs[[1, 0]] * np.array([1, -1]))
-            )
-
         gravity = np.array([0, -9.8 * constants.m]) * 1e-4
 
         force[i - chunk[0]] = (
             viscosity_force
             + pressure_force
             # + marangoni_force
-            + vorticity_force
             + gravity
         )
 
